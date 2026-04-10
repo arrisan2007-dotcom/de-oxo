@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Oxxo — Bold Flavors, A Space To Savor The Craft</title>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231a3a2a'/%3E%3Ctext x='32' y='24' font-family='Georgia,serif' font-size='13' fill='%23b8933a' text-anchor='middle' font-style='italic'%3Ede%3C/text%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='20' fill='%23d4aa5a' text-anchor='middle' font-weight='bold'%3EOXXO%3C/text%3E%3C/svg%3E">
+
+<meta property="og:title" content="De Oxxo — Bold Flavors">
+<meta property="og:description" content="A Space To Savor The Craft. MD Square, Balur Maath, Narayanganj.">
+<meta property="og:image" content="hero2.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --green: #1a3a2a; --gold: #b8933a; --gold-light: #d4aa5a;
+    --cream: #faf8f4; --white: #ffffff; --text: #1a1a1a;
+    --text-mid: #4a4a4a; --text-light: #8a8a8a; --border: rgba(184,147,58,0.25);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 72px;
+    background: rgba(255,255,255,0.93); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+  .nav-logo svg { width: 42px; height: 42px; }
+  .nav-logo-text { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--green); letter-spacing: 0.04em; }
+  .nav-logo-text em { color: var(--gold); font-style: italic; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); border: 1px solid var(--green); padding: 0.5rem 1.4rem; text-decoration: none; transition: all 0.25s; }
+  .nav-cta:hover { background: var(--green); color: var(--white); }
+
+  .hero { position: relative; height: 100vh; overflow: hidden; }
+  .hero-slides { position: absolute; inset: 0; }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s ease-in-out; }
+  .slide.active { opacity: 1; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(1.06); transition: transform 9s ease-out; }
+  .slide.active img { transform: scale(1); }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(26,58,42,0.15) 0%, rgba(26,58,42,0.25) 45%, rgba(26,58,42,0.78) 100%); }
+  .hero-content { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 10vh; text-align: center; }
+  .hero-eyebrow { font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-bottom: 1.2rem; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 300; color: var(--white); line-height: 0.95; margin-bottom: 0.3rem; }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-tagline { font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 2vw, 1.4rem); font-weight: 300; font-style: italic; color: rgba(255,255,255,0.8); margin-bottom: 2.5rem; letter-spacing: 0.04em; }
+  .hero-dots { display: flex; gap: 0.5rem; margin-bottom: 2.5rem; }
+  .dot { width: 28px; height: 2px; background: rgba(255,255,255,0.35); cursor: pointer; transition: background 0.3s, width 0.3s; }
+  .dot.active { background: var(--gold-light); width: 48px; }
+  .hero-scroll { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .scroll-line { width: 1px; height: 40px; background: rgba(255,255,255,0.4); animation: scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+  section { padding: 6rem 5vw; }
+  .section-label { font-size: 0.68rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 400; color: var(--green); line-height: 1.1; }
+  .divider { width: 48px; height: 1px; background: var(--gold); margin: 1.5rem 0; }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; background: var(--cream); }
+  .about-image-wrap { position: relative; }
+  .about-image-wrap img { width: 100%; height: 500px; object-fit: cover; }
+  .about-badge { position: absolute; bottom: -24px; right: -24px; width: 110px; height: 110px; background: var(--green); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; }
+  .about-badge span:first-child { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--gold-light); line-height: 1; }
+  .about-badge span:last-child { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.7); text-align: center; }
+  .about-text p { font-size: 0.95rem; line-height: 1.85; color: var(--text-mid); margin-bottom: 1.2rem; }
+  .about-stats { display: flex; gap: 2.5rem; margin-top: 2rem; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 500; color: var(--green); line-height: 1; }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); margin-top: 0.3rem; }
+
+  .menu-section { background: var(--white); }
+  .menu-header { text-align: center; margin-bottom: 4rem; }
+  .menu-header .section-label { display: block; }
+  .menu-header .divider { margin: 1.5rem auto; }
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .menu-card { border: 1px solid var(--border); padding: 2rem 1.8rem; background: var(--white); transition: box-shadow 0.25s, transform 0.25s; }
+  .menu-card:hover { box-shadow: 0 8px 32px rgba(26,58,42,0.08); transform: translateY(-3px); }
+  .menu-card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); margin-bottom: 1.2rem; }
+  .menu-item { display: flex; justify-content: space-between; align-items: flex-start; padding: 0.6rem 0; border-bottom: 1px dashed rgba(184,147,58,0.12); gap: 1rem; }
+  .menu-item:last-child { border-bottom: none; }
+  .item-info { flex: 1; }
+  .item-name { font-size: 0.88rem; color: var(--text); line-height: 1.3; }
+  .item-desc { font-size: 0.72rem; color: var(--text-light); margin-top: 0.2rem; line-height: 1.4; font-style: italic; }
+  .item-price { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-weight: 600; color: var(--green); white-space: nowrap; }
+  .menu-card.full-width { grid-column: span 3; }
+  .coffee-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .coffee-sub-title { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green); margin-bottom: 0.8rem; font-weight: 500; }
+
+  .gallery { background: var(--cream); padding-top: 5rem; padding-bottom: 5rem; }
+  .gallery-header { text-align: center; margin-bottom: 3rem; }
+  .gallery-header .divider { margin: 1.2rem auto; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; height: 580px; }
+  .gallery-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s, filter 0.4s; filter: brightness(0.96); }
+  .gallery-grid img:hover { transform: scale(1.03); filter: brightness(1.05); }
+  .gallery-tall { grid-row: span 2; }
+
+  .contact { background: var(--green); display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .contact .section-label { color: var(--gold-light); }
+  .contact .section-title { color: var(--white); }
+  .contact .divider { background: var(--gold-light); }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .contact-icon { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.9rem; }
+  .contact-detail-label { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 0.25rem; }
+  .contact-detail-val { font-size: 0.9rem; color: rgba(255,255,255,0.85); line-height: 1.5; }
+  .contact-map { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 2.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center; min-height: 320px; }
+  .map-icon { font-size: 2rem; color: var(--gold-light); }
+  .contact-map p { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; color: rgba(255,255,255,0.7); line-height: 1.5; }
+  .map-btn { display: inline-block; margin-top: 0.4rem; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); border: 1px solid var(--gold); padding: 0.6rem 1.6rem; text-decoration: none; transition: all 0.25s; }
+  .map-btn:hover { background: var(--gold); color: var(--white); }
+
+  footer { background: #0f2219; padding: 2.5rem 5vw; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-logo { display: flex; align-items: center; gap: 0.5rem; }
+  .footer-logo svg { width: 30px; height: 30px; }
+  .footer-logo-text { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: rgba(255,255,255,0.55); }
+  .footer-logo-text em { color: var(--gold); font-style: italic; }
+  .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.3); letter-spacing: 0.08em; }
+  .footer-social { display: flex; gap: 1rem; }
+  .footer-social a { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .footer-social a:hover { color: var(--gold-light); }
+
+  @media (max-width: 900px) {
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .menu-card.full-width { grid-column: span 1; }
+    .coffee-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2,1fr); height: auto; }
+    .gallery-tall { grid-row: span 1; }
+    .gallery-grid img { height: 220px; }
+    .contact { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg">
+      <rect width="42" height="42" rx="4" fill="#1a3a2a"/>
+      <text x="21" y="15" font-family="Georgia,serif" font-size="9" fill="#b8933a" text-anchor="middle" font-style="italic">de</text>
+      <text x="21" y="30" font-family="Georgia,serif" font-size="12" fill="#d4aa5a" text-anchor="middle" font-weight="bold">OXXO</text>
+    </svg>
+    <div class="nav-logo-text"><em>de</em> Oxxo</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="tel:01643523407">Reserve a Table</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-slides">
+    <div class="slide active"><img src="hero4.png" alt="De Oxxo signature dishes"></div>
+    <div class="slide"><img src="hero2.png" alt="Prawn tempura and mocktail"></div>
+    <div class="slide"><img src="hero3.png" alt="Caramel tart dessert"></div>
+    <div class="slide"><img src="hero1.png" alt="Oxxo latte coffee"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Narayanganj's Finest Dining Experience</p>
+    <h1 class="hero-title"><em>de</em><br>Oxxo</h1>
+    <p class="hero-tagline">Bold Flavors — A Space To Savor The Craft</p>
+    <div class="hero-dots">
+      <div class="dot active" onclick="goToSlide(0)"></div>
+      <div class="dot" onclick="goToSlide(1)"></div>
+      <div class="dot" onclick="goToSlide(2)"></div>
+      <div class="dot" onclick="goToSlide(3)"></div>
+    </div>
+    <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-image-wrap">
+    <img src="hero2.png" alt="De Oxxo food spread">
+    <div class="about-badge"><span>105K</span><span>Followers</span></div>
+  </div>
+  <div class="about-text">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">Where Bold Flavors<br>Meet Refined Craft</h2>
+    <div class="divider"></div>
+    <p>Nestled in the heart of Narayanganj at MD Square, Balur Maath, De Oxxo is a culinary destination that celebrates the art of fine dining. We craft each dish with intention — pairing premium ingredients with inspired technique to create flavors that linger long after the last bite.</p>
+    <p>From our wood-kissed main courses to our hand-crafted espresso drinks and artisan pastries, every element of your experience at De Oxxo is designed to delight. Welcome to a space where food is not just nourishment — it is a craft worth savoring.</p>
+    <div class="about-stats">
+      <div><div class="stat-num">6+</div><div class="stat-label">Menu Categories</div></div>
+      <div><div class="stat-num">40+</div><div class="stat-label">Signature Items</div></div>
+      <div><div class="stat-num">105K</div><div class="stat-label">Community</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <span class="section-label">Crafted With Care</span>
+    <h2 class="section-title">Our Menu</h2>
+    <div class="divider"></div>
+    <p style="font-size:0.9rem;color:var(--text-light);max-width:480px;margin:0 auto;line-height:1.8;">All prices in BDT. Dine-in at MD Square, Balur Maath, Narayanganj.</p>
+  </div>
+  <div class="menu-grid">
+
+    <div class="menu-card">
+      <div class="menu-card-title">Appetizers</div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Classic Fish & Chips</div></div><div class="item-price">280/-</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Chicken DrumStick</div></div><div class="item-price">280/-</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Naan Bun</div></div><div class="item-price">320/-</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Golden Chicken Fingers</div></div><div class="item-price">300/-</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Crispy Prawn Tempura</div></div><div class="item-price">380/-</div></div>
+      <div style="margin-top:1.5rem">
+        <div class="menu-card-title">Signature Soups</div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Cream of Mushroom</div></div><div class="item-price">320/-</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Cream of Chicken</div></div><div class="item-price">340/-</div></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-card-title">Chef's Main Course</div>
+      <div class="menu-item">
+        <div class="item-info"><div class="item-name">American Southern Chicken</div><div class="item-desc">Steamed Rice · Spanish Vegetables · Chicken Fingers · American Chicken (2 pcs)</div></div>
+        <div class="item-price">370/-</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info"><div class="item-name">Korean Romance Chicken</div><div class="item-desc">Steamed Rice · Sautéed Vegetables · Korean Glazed Chicken · Creamy Mashed Potato</div></div>
+        <div class="item-price">400/-</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info"><div class="item-name">Spanish Cranberry Chicken</div><div class="item-desc">Steamed Rice · Sautéed Vegetables · Chicken Penang · Spanish Chicken</div></div>
+        <div class="item-price">450/-</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info"><div class="item-name">Creamy Herb Roasted Chicken</div><div class="item-desc">Steamed Rice · Sautéed Vegetables · White Fish · Cheesy Chicken</div></div>
+        <div class="item-price">480/-</div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-card-title">Pasta Selection</div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Creamy Carbonara Pasta</div></div><div class="item-price">320/-</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Peri-Peri Chicken Pasta</div></div><div class="item-price">300/-</div></div>
+      <div class="menu-card-title" style="margin-top:1.5rem">Pizza</div>
+      <div style="display:flex;justify-content:flex-end;gap:1.5rem;margin-bottom:0.5rem">
+        <span style="font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light)">Med</span>
+        <span style="font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light)">Lrg</span>
+      </div>
+      <div class="menu-item">
+        <div class="item-info"><div class="item-name">Chicken Alfredo</div><div class="item-desc">White sauce pizza with grilled chicken</div></div>
+        <div style="display:flex;gap:0.8rem"><div class="item-price">650/-</div><div class="item-price">750/-</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info"><div class="item-name">Spicy Sausage</div><div class="item-desc">Spicy sausage & tangy chili base</div></div>
+        <div style="display:flex;gap:0.8rem"><div class="item-price">650/-</div><div class="item-price">750/-</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info"><div class="item-name">Smoked BBQ</div><div class="item-desc">Barbecue-flavored with smoked chicken</div></div>
+        <div style="display:flex;gap:0.8rem"><div class="item-price">650/-</div><div class="item-price">750/-</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info"><div class="item-name">Cheddar Pie</div><div class="item-desc">Extra cheesy with sharp cheddar</div></div>
+        <div style="display:flex;gap:0.8rem"><div class="item-price">650/-</div><div class="item-price">750/-</div></div>
+      </div>
+    </div>
+
+    <div class="menu-card full-width">
+      <div class="menu-card-title">Espresso Drinks</div>
+      <div class="coffee-grid">
+        <div>
+          <div class="coffee-sub-title">Classic</div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Espresso</div></div><div class="item-price">160/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Macchiato</div></div><div class="item-price">200/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Americano</div></div><div class="item-price">190/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Cappuccino</div></div><div class="item-price">240/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Latte</div></div><div class="item-price">250/-</div></div>
+          <div class="coffee-sub-title" style="margin-top:1.2rem">All Add-Ons</div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Espresso Shot</div></div><div class="item-price">+100/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Flavour</div></div><div class="item-price">+120/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Honey</div></div><div class="item-price">+70/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Whipped Cream</div></div><div class="item-price">+70/-</div></div>
+        </div>
+        <div>
+          <div class="coffee-sub-title">Flavour Latte</div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Hazelnut Latte</div></div><div class="item-price">220/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Caramel Latte</div></div><div class="item-price">240/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Butterscotch Latte</div></div><div class="item-price">250/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Vanilla Latte</div></div><div class="item-price">240/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Café Mocha</div></div><div class="item-price">250/-</div></div>
+          <div class="coffee-sub-title" style="margin-top:1.2rem">Shakes</div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Vanilla Shake</div></div><div class="item-price">260/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Oreo Shake</div></div><div class="item-price">280/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Chocolate / Nutella / Kitkat / Biscoff</div></div><div class="item-price">280/-</div></div>
+        </div>
+        <div>
+          <div class="coffee-sub-title">Mocktail</div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Blush Pink Lady</div></div><div class="item-price">260/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Midnight Blue Moon</div></div><div class="item-price">260/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Crystal Blue Lagoon</div></div><div class="item-price">260/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Garden Mint Mojito</div></div><div class="item-price">260/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Golden Peach Margarita</div></div><div class="item-price">280/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Exotic Tropical Illusion</div></div><div class="item-price">280/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Regular Water</div></div><div class="item-price">20/-</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" style="grid-column:span 2">
+      <div class="menu-card-title">Pastry & Cookies</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 2rem">
+        <div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Classic Tiramisu</div></div><div class="item-price">250/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Strawberry Mousse</div></div><div class="item-price">270/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">New York Cheesecake</div></div><div class="item-price">250/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Caramel Tart</div></div><div class="item-price">220/-</div></div>
+        </div>
+        <div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Chocolate Mousse</div></div><div class="item-price">220/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Fudge Brownie with Ice Cream</div></div><div class="item-price">200/-</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Crème Brûlée</div></div><div class="item-price">200/-</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-card-title">Add Ons</div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Chocolate Syrup</div></div><div class="item-price">+90/-</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Ice Cream</div></div><div class="item-price">+70/-</div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header">
+    <span class="section-label">From Our Kitchen</span>
+    <h2 class="section-title">A Feast For The Eyes</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="gallery-grid">
+    <img src="hero4.png" alt="Signature dishes">
+    <img src="hero2.png" alt="Prawn tempura and mocktails">
+    <img src="hero3.png" alt="Caramel tart" class="gallery-tall">
+    <img src="hero1.png" alt="Oxxo latte">
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div>
+    <p class="section-label">Find Us</p>
+    <h2 class="section-title">Visit De Oxxo</h2>
+    <div class="divider"></div>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div><div class="contact-detail-label">Address</div><div class="contact-detail-val">MD Square, Balur Maath<br>Narayanganj, Bangladesh — 1450</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div><div class="contact-detail-label">Phone</div><div class="contact-detail-val"><a href="tel:01643523407" style="color:inherit;text-decoration:none">01643-523407</a></div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🌐</div>
+        <div><div class="contact-detail-label">Social</div><div class="contact-detail-val"><a href="https://facebook.com/oxxobd" target="_blank" style="color:inherit;text-decoration:none">facebook.com/oxxobd</a></div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🍽</div>
+        <div><div class="contact-detail-label">Service</div><div class="contact-detail-val">Dine-In Available<br>Opening Soon — Stay Tuned</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-map">
+    <div class="map-icon">✦</div>
+    <p>"Bold Flavors —<br>A Space To Savor The Craft"</p>
+    <p style="font-size:0.78rem;color:rgba(255,255,255,0.45);font-family:'Jost',sans-serif;font-style:normal;letter-spacing:0.1em;text-transform:uppercase;margin-top:0.3rem">MD Square, Balur Maath, Narayanganj</p>
+    <a class="map-btn" href="https://maps.google.com/?q=MD+Square+Balur+Math+Narayanganj+Bangladesh" target="_blank">Get Directions</a>
+    <a class="map-btn" href="tel:01643523407">Call Now</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+      <rect width="30" height="30" rx="3" fill="#1a3a2a"/>
+      <text x="15" y="12" font-family="Georgia,serif" font-size="7" fill="#b8933a" text-anchor="middle" font-style="italic">de</text>
+      <text x="15" y="23" font-family="Georgia,serif" font-size="9" fill="#d4aa5a" text-anchor="middle" font-weight="bold">OXXO</text>
+    </svg>
+    <div class="footer-logo-text"><em>de</em> Oxxo</div>
+  </div>
+  <div class="footer-copy">© 2025 De Oxxo, Narayanganj. All rights reserved.</div>
+  <div class="footer-social">
+    <a href="https://facebook.com/oxxobd" target="_blank">Facebook</a>
+    <a href="tel:01643523407">01643-523407</a>
+  </div>
+</footer>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  function goToSlide(n) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+  setInterval(() => goToSlide((current + 1) % slides.length), 5000);
+</script>
+</body>
+</html>
